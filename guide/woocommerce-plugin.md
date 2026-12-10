@@ -1,120 +1,143 @@
 # WooCommerce Plugin
 
-Add AI search to your WooCommerce store — no code. The **AppIn Search** plugin keeps your product catalog in sync with AppIn automatically and adds AI-powered semantic search to your storefront: an instant search widget and an AI-powered results page. All indexing, embedding, and ranking run on the AppIn cloud; the plugin is a thin, reliable integration layer.
+The **Appinio Search** plugin adds AI search to your WooCommerce store. You do not write code. Shoppers describe what they need in their own words, and the search finds the right products.
+
+The plugin sends your products to AppIn and keeps them up to date. AppIn does the search in the cloud.
 
 ::: tip Prefer the API?
-The plugin is the fastest path for WooCommerce stores. If you're building a custom integration or a non-WooCommerce site, use the [REST API](/guide/quick-start) directly.
+The plugin is the fastest way for a WooCommerce store. For a custom integration or a store without WooCommerce, use the [REST API](/guide/quick-start).
 :::
 
 ## Requirements
 
-- WordPress 6.3+ (plugin 1.1.0 and later; 1.0.0 runs on 6.0+)
-- WooCommerce 8.0+
-- PHP 8.1+
-- An AppIn account — you can create one **from inside the plugin** (below).
+- WordPress 6.3 or later
+- WooCommerce 8.0 or later
+- PHP 8.1 or later
+
+You do not need an account first. The plugin creates one for you.
 
 ## Install
 
-1. Download the plugin: [**appinio-search.zip**](https://cdn.app-in.io/plugins/appinio-search.zip).
-2. In WordPress admin, go to **Plugins → Add New → Upload Plugin**, choose the zip, and install.
-3. **Activate** the plugin (WooCommerce must be active).
-4. Open **WooCommerce → AppIn Search**.
+1. In WordPress admin, go to **Plugins → Add New Plugin**.
+2. Search for **Appinio Search**, then click **Install Now** and **Activate**. WooCommerce must be active.
+3. Go to **WooCommerce → Appinio Search**.
 
-::: tip
-The plugin is currently in public beta and is coming to the WordPress.org plugin directory. Until then, install it from the zip above.
+You can also download the zip: [**appinio-search.zip**](https://cdn.app-in.io/plugins/appinio-search.zip). Upload it under **Plugins → Add New Plugin → Upload Plugin**.
+
+## Set up the plugin
+
+The first time you open **WooCommerce → Appinio Search**, a short wizard starts. It has three steps.
+
+### 1. Connect your store
+
+1. Enter your **email** and your **store name**.
+2. Accept the terms and click **Send code**. AppIn sends a 6-digit code to your email.
+3. Enter the code and click **Verify & connect**.
+
+The plugin now has its keys. You do not copy any key.
+
+If the code does not arrive, click **Resend code**. To use another email, click **Change email / start over**.
+
+::: tip You got a secret key from AppIn support?
+Click **Enter the key** and paste the secret key. It starts with `sk_`. The plugin fills in the public key.
 :::
 
-## Create your account
+### 2. First sync
 
-You can sign up right from the plugin — no need to visit the dashboard or copy keys.
+The plugin sends all published products to AppIn. A bar shows the progress. You can click **Continue while it runs**.
 
-1. On the **AppIn Search** settings page, enter your **email** and **store name**.
-2. Click **Send code**. AppIn emails you a 6-digit verification code.
-3. Enter the code (on iPhone/Mac it can be filled with one tap) and click **Verify & connect**.
-4. Your secret and public API keys are provisioned and saved automatically — you're connected.
+### 3. Search widget
 
-If the code doesn't arrive, use **Resend code** (there's a short cooldown). To fix a typo in your email, use **Change email / start over**.
+Choose how visitors open the AI search (see [How visitors open the AI search](#how-visitors-open-the-ai-search)) and the colours of the search window. Click **Finish**.
 
-::: tip Already have a key?
-If you created a site in the [dashboard](https://my.app-in.io), paste your API key (`sk_live_...`) into the **API Key** field instead of registering.
+After the wizard, the page has three tabs: **Sync**, **Widget** and **Plan & account**.
+
+## Sync tab
+
+The **Sync** tab shows how many of your published products shoppers can find in the AI search.
+
+- **Sync products automatically** (on by default). When you create, change, trash or restore a product, the plugin sends the change by itself.
+- **Sync all products** sends all published products again. Use it after a large import, or when products are missing in the search. At the end, the sync also removes products that are no longer published.
+- **Advanced → Remove all products** removes your products from the AI search, for example before you remove the plugin. Your store does not change.
+
+::: tip Variable and grouped products
+A variable product is one result, with its lowest and highest price and all its attributes. A grouped product includes its child products.
 :::
 
-## Sync your catalog
+## Widget tab
 
-1. Click **Sync All Products** to send your entire catalog to AppIn. Products are indexed in background batches, with a live progress indicator.
-2. After the first sync, changes are pushed **automatically in real time** — creating, updating, a stock change, trashing, or restoring a product all sync on their own.
+The **Widget** tab has four parts. You make the choices first and set the look last. On the right, **How the search works now** sums up your choices. Under it is a preview. When you change something, a bar at the bottom shows **You have unsaved changes.** Click **Save changes** there.
 
-Use the **Auto Sync** toggle to turn automatic syncing off if you prefer to sync manually.
+### How visitors open the AI search
 
-::: tip Variable & grouped products
-Variable products are indexed as a single item with a min–max price range and combined attributes. Grouped products include their child products.
+Choose one:
+
+- **Search field and AI search button** (default). A click in the search field of your store opens the AI search. The AI search button also opens it, wherever you add it.
+- **Only the AI search button**. The search field of your store keeps your standard search. Visitors open the AI search only with the AI search button. Add the button to your pages, or visitors cannot open the AI search.
+
+::: tip The AI search does not open from the search field?
+Some themes hide their search field from the plugin. There are two fixes:
+- The easiest: add the AI search button.
+- Or open **The AI search does not open?**, choose **Custom CSS selector** and enter the CSS selector of your search field, for example `#search-input`. Ask your web developer for it.
 :::
 
-## Add search to your storefront
+### Search results
 
-Once connected, the search widget attaches to your store's existing search box automatically — your public key is set for you during registration.
+Two choices, each with **AI results** or **Standard results**:
 
-- **Widget Appearance** — choose **Light**, **Dark**, or **Auto**. Auto matches your store's background.
-- **Search Input Selector** *(optional)* — if your theme uses a custom search field the widget doesn't detect, enter its CSS selector here. Leave empty for automatic detection.
+- **After a search from the search field (Enter)**. This is the WordPress results page (`/?s=`).
+- **After "Show all results"** in the AI search window.
 
-The widget runs inside its own isolated boundary (Shadow DOM), so it won't clash with your theme's styles.
+With **AI results**, the results page shows the same products as the AI search window. Posts and pages still come from the standard WordPress search, on the same page. If AppIn does not answer, the page shows the standard results.
 
-::: tip Advanced widget configuration
-The plugin sets the widget up for you. To customize colors, language, result count, or other options, see the full [Search Widget](/guide/search-widget) reference.
-:::
+Choose **Standard results** when another plugin builds the results page, or when you keep your standard search.
 
-## Add an AI search button
+### Add the AI search button
 
-Since plugin version 1.1.0 you can place an **AI search** button anywhere in your store. A click on it opens the AI search.
+The button opens the AI search. It shows only where you add it. Add it in one of these ways:
 
-- **Block** — in the editor, add the **AI search button** block (in the Widgets category). In the block settings you can set its own label and choose **Icon and text** or **Icon only**.
-- **Shortcode** — put `[appinio_search_button]` in a page, a post or a widget. Optional attributes: `label="Find a product"` and `variant="icon"` (icon only).
+- **Pages and posts** in the block editor: click **+**, search for "AI search button" and add the block.
+- **Header of a block theme**: go to **Appearance → Editor**, open the header and add the block **AI search button**.
+- **Classic editor, widget areas and page builders**: paste the shortcode `[appinio_search_button]` where the button goes.
 
-The button appears only when a public key is set.
+Under **Button styles and shortcode options**:
 
-Set the look of every button under **WooCommerce → Appinio Search → AI Search Button**:
+- **Icon and text** is the default. **Icon only** is a small button with the icon. In the block, choose it under **Style**. With the shortcode, add `variant="icon"`.
+- One button with its own label: set **Label** in the block settings, or add `label="Find a product"` to the shortcode.
 
-- **Button Label** — the text on the button. Leave it empty to show "AI search" in the visitor's language. With Polylang or WPML, translate your own text under their string translations. A label set on a single block or shortcode wins over this setting.
-- **Button Colour** and **Button Text Colour** — the background, and the colour of the text and the icon. Leave them empty for the default blue and white.
-- **Button Icon** — a small image from your media library that replaces the sparkle icon. It is shown at 16 × 16 pixels.
+The button shows only when the store is connected.
 
-For other styles, your theme's CSS can target `semantic-search-button::part(button)`.
+### Look
 
-::: tip Open the search from your own code
-Your theme can open the AI search with an event:
+- **Widget theme**: the colours of the search window. **Auto** follows the background of your store.
+- **Button label**: the text on every AI search button. Leave it empty to show "AI search" in the language of the visitor. With Polylang or WPML, translate your own text in their string translations. A label on one block or shortcode wins over this setting.
+- **Button colour** and **Button text colour**: the default is blue with white text. Clear a colour to go back to the default.
+- **Button icon**: a small square image that replaces the sparkle icon. It shows at 16 × 16 pixels.
 
+For other styles, your theme's CSS can use `semantic-search-button::part(button)`.
+
+::: tip Open the AI search from your own code
 ```js
 window.dispatchEvent(new CustomEvent('appin-search:open'));
 ```
-
-See [Search Widget](/guide/search-widget) for the button's full reference.
+See [Search Widget](/guide/search-widget) for all widget options.
 :::
 
-## AI results page
+## Plan & account tab
 
-The **Search Results Page** setting (on by default) powers your WordPress search results page (`/?s=`) with AI:
+- **Your plan**: your plan and its status. **Upgrade to Pro** opens a secure payment page. **Manage payment and invoices** opens your card, invoices and cancellation. A cancelled plan stays active until the end of the paid month.
+- **Usage this period**: your **Searches** and **AI tokens** this period, and the date the counts start again. Each search counts as one. Syncing products does not count.
+- **AI provider**: by default the search uses **Appinio AI (included in the plan)**. You can use your own AI provider key instead. AppIn checks the key before it saves it, and stores it encrypted. With your own key there is no AI token limit.
+- **Account & keys**: your public key, the start of your secret key, the store domain and the account email.
+  - **Issue new keys** replaces both keys after a code to the account email. Use it when a key may have leaked.
+  - **Disconnect store** stops sync and search on this store. Your index, plan and settings stay.
 
-- **Products** are matched by AI semantic search — typo-tolerant and meaning-based.
-- **Other content** (posts, pages) keeps native WordPress search, merged into the same results.
-- If AppIn is temporarily unavailable, the page **falls back to native search** automatically.
+When you use 80% and again 100% of your searches or AI tokens, a notice shows in WordPress admin.
 
-This means shoppers who reach the results page via the sidebar form, a bookmark, the back button, or mobile all get AI search — not just those who use the dropdown widget.
+## Lost your keys?
 
-## Settings reference
-
-| Setting | What it controls | Section |
-|---|---|---|
-| API Key | Your secret key (`sk_live_...`), used to sync products. Set automatically when you register. | Connection |
-| Auto Sync | Whether product changes are pushed automatically (on by default). | Connection |
-| Public Key | The public key (`pk_live_...`) the storefront widget uses. Set automatically when you register. | Search Widget |
-| Search Input Selector | Optional CSS selector to point the widget at a custom search field. | Search Widget |
-| Search Results Page | Power the WordPress `/?s=` results page with AI (on by default). | Search Widget |
-| Widget Appearance | Widget colour theme: Light, Dark, or Auto. | Search Widget |
-| Button Label | Text on every AI search button; empty shows "AI search" in the visitor's language. Translatable with Polylang or WPML. | AI Search Button |
-| Button Colour | Button background; empty is the default blue. | AI Search Button |
-| Button Text Colour | Text and icon colour; empty is white. | AI Search Button |
-| Button Icon | An image from the media library that replaces the sparkle icon. | AI Search Button |
+Lost or deleted keys, or a new WordPress install? Connect again with the email address of the AppIn account that owns the store. AppIn sends a code to that email. The code gives the store new keys, and the old keys stop working. Your products, plan and settings stay.
 
 ## Support
 
-AppIn Search is in **public beta** — your feedback shapes the roadmap. Report bugs and ideas on [GitHub](https://github.com/app-in-io/appin-woocommerce/issues).
+Report bugs and ideas on [GitHub](https://github.com/app-in-io/appin-woocommerce/issues).
