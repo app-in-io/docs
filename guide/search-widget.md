@@ -83,6 +83,7 @@ window.AppInSearch = {
 | `placeholder` | `placeholder` | localized | Search input placeholder; falls back to a `lang`-localized default |
 | `show-all-url` | `showAllUrl` | `/?s={query}` | "Show all results" link; `{query}` is replaced with the URL-encoded input |
 | `input-selector` | `inputSelector` | — | CSS selector of the search input(s) to attach to (added to the built-in defaults) |
+| `input-binding` | `inputBinding` | `on` | `off`: attach to no search input. Your own search keeps working, and the widget opens only from `<semantic-search-button>`, the `appin-search:open` event or `open()` |
 | `lang` | `lang` | auto-detected (UI only) | UI language (`en`, `de`, `fr`, `es`, `it`, `nl`, `pl`, `cs`, `uk`, `ru`, `et`, `pt`). When set, it is also sent as the search language. Set it to the language of the page and its products. See [Language](#language) |
 | `theme` | `theme` | `light` | `light` or `dark` |
 | `limit` | `limit` | `6` | Maximum results shown in the dropdown |
@@ -91,6 +92,8 @@ window.AppInSearch = {
 The widget attaches to common search inputs automatically. If your theme uses a custom field, pass its `input-selector` — it's added to the built-in selectors, not replacing them.
 
 The widget ignores an `input-selector` that is not a valid CSS selector. It writes one warning to the browser console and keeps the built-in selectors.
+
+To keep your own search field and its results, set `input-binding="off"`. The widget then attaches to no input, and visitors open it with the AI search button or your own code.
 :::
 
 ### Shopify storefronts
