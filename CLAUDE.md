@@ -53,6 +53,8 @@ npm run preview   # preview production build
 
 Push to `main` → Cloudflare Workers Builds (account APP-IN.IO) runs `npm run build` and deploys the Worker `docs` with the assets from `.vitepress/dist` (`wrangler.toml`). Other branches are not built: Previews are off for this Worker. The custom domain `docs.app-in.io` points to the Worker.
 
+`wrangler` is a devDependency, locked in `package-lock.json`. The deploy command `npx wrangler deploy` then uses the copy that `npm clean-install` installed and downloads nothing. Without it, `npx` read the npm metadata of `wrangler` from the restored build cache, and a corrupted copy failed two deploys with `EINTEGRITY` (2026-12-14). If a deploy fails at a download step again, clear the Worker's build cache and retry.
+
 ## Rules
 
 - Operation pages under `operations/` are auto-generated from the OpenAPI spec — do not edit them manually
