@@ -99,7 +99,7 @@
               "X-Tokens-Limit": { "schema": { "type": "string" }, "description": "The account's monthly token allowance: an integer, or 'unlimited' for BYOK" },
               "X-Tokens-Remaining": { "schema": { "type": "string" }, "description": "Tokens remaining this month. Only set when a token limit applies (not for BYOK)." },
               "X-Quota-Reset": { "schema": { "type": "string", "format": "date-time" }, "description": "When the monthly counters reset. NOT the 1st of the month — the window is one month long, anchored on the account, so every account has its own date. Read it rather than assuming a calendar month." },
-              "X-Request-Id": { "schema": { "type": "string" }, "description": "Identifies this request in our logs. Quote it in a support request." }
+              "X-Request-Id": { "schema": { "type": "string" }, "description": "Identifies this request in our logs. Quote it in a support request. Browsers can read it (CORS `Access-Control-Expose-Headers`): the search widget sends it back as `request_id` with a click (`POST /search/clicks`)." }
             }
           },
           "401": { "$ref": "#/components/responses/Unauthorized" },
@@ -130,6 +130,51 @@
           "422": { "$ref": "#/components/responses/ValidationError" },
           "429": { "$ref": "#/components/responses/RateLimited" },
           "502": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      }
+    },
+    "/search/clicks": {
+      "post": {
+        "operationId": "recordSearchClick",
+        "summary": "Record a click on a search result",
+        "description": "Sent by the search widget when the visitor clicks a product, a did-you-mean alternative or \"Show all results\". You do not need to call it yourself when you use the widget.\n\n- **No API key.** The `request_id` of the search (its `X-Request-Id` response header) links the click to the site.\n- **Not metered.** A click does not count toward the monthly request allowance.\n- **Accepted, not confirmed.** The endpoint checks only the shape of the request and answers `202` at once. The click is stored later, and only when `request_id` names a search of the last 24 hours and the request `Origin` is one of the site's domains. Otherwise it is dropped without an error.\n- **Path only.** `page_path` is cut at the first `?` or `#`, so a query string is never stored.\n\nThe body can be form-encoded (what the widget sends, so the browser needs no CORS preflight) or JSON. Bad input gets `422` with JSON errors for both formats.",
+        "tags": ["Search"],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": { "$ref": "#/components/schemas/SearchClickRequest" }
+            },
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SearchClickRequest" },
+              "examples": {
+                "productClick": {
+                  "summary": "Click on the third product",
+                  "value": {
+                    "request_id": "0193b8a2-6f1c-7d3e-9a41-5c2e8f0b7d16",
+                    "event": "product_click",
+                    "product_id": "sku-42",
+                    "position": 3,
+                    "page_path": "/shop/jackets"
+                  }
+                },
+                "showAll": {
+                  "summary": "Click on \"Show all results\"",
+                  "value": {
+                    "request_id": "0193b8a2-6f1c-7d3e-9a41-5c2e8f0b7d16",
+                    "event": "show_all",
+                    "page_path": "/"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Accepted for processing. The body is empty. This does not mean that the click was stored (see above)." },
+          "422": { "$ref": "#/components/responses/ValidationError" },
+          "429": { "description": "More than 60 clicks per minute from one IP address." }
         }
       }
     },
@@ -457,6 +502,17 @@
       }
     },
     "schemas": {
+      "SearchClickRequest": {
+        "type": "object",
+        "required": ["request_id", "event"],
+        "properties": {
+          "request_id": { "type": "string", "format": "uuid", "description": "The `X-Request-Id` of the search the click belongs to." },
+          "event": { "type": "string", "enum": ["product_click", "alternative_click", "show_all"], "description": "`product_click`: a result card. `alternative_click`: a did-you-mean alternative. `show_all`: the \"Show all results\" link." },
+          "product_id": { "type": "string", "maxLength": 255, "pattern": "^[^\\s<>]+$", "description": "The `id` of the clicked item: no whitespace, no control characters, no `<` or `>`. Required for `product_click` and `alternative_click`; not allowed for `show_all`." },
+          "position": { "type": "integer", "minimum": 1, "maximum": 100, "description": "1-based place of the clicked item in the list on screen. Same rule as `product_id`." },
+          "page_path": { "type": "string", "maxLength": 2048, "pattern": "^/[^\\s<>]*$", "description": "Path of the page the click happened on. Starts with `/`; no whitespace, no control characters, no `<` or `>`. Anything after `?` or `#` is removed before storage." }
+        }
+      },
       "SearchRequest": {
         "type": "object",
         "required": ["query"],
