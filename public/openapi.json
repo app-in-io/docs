@@ -51,6 +51,27 @@
               "enum": ["product", "page", "doc", "woocommerce", "shopify"]
             },
             "description": "Platform type. Defaults automatically based on collection. Set to `woocommerce` when searching WooCommerce products. Set to `shopify` when searching Shopify products."
+          },
+          {
+            "name": "X-Search-Id",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "format": "uuid" },
+            "description": "Optional. A random id (UUID) that the client makes for this search. The `<semantic-search>` widget sends it. A value that is not a UUID is ignored."
+          },
+          {
+            "name": "X-Replaces-Search-Id",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "format": "uuid" },
+            "description": "Optional. The `X-Search-Id` of an earlier search that this search interrupts: the earlier search was still loading, or the visitor typed on or cleared the field within 2 seconds of its results without a click. A replacing search that failed interrupts nothing. Search analytics leave an interrupted search out. A value that is not a UUID is ignored."
+          },
+          {
+            "name": "X-Search-Source",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "enum": ["results_page"] },
+            "description": "Optional. Where a store plugin made the search. `results_page`: the store's own search results page (the WooCommerce plugin sends it from the store's server for a new search only: the first page, without a sort, a filter or a category). Search analytics count these searches apart. Stored only with a secret key: with a public key, or with another value, the header is ignored."
           }
         ],
         "requestBody": {

@@ -50,11 +50,39 @@ The plugin sends all published products to AppIn. A bar shows the progress. You 
 
 Choose how visitors open the AI search (see [How visitors open the AI search](#how-visitors-open-the-ai-search)) and the colours of the search window. Click **Finish**.
 
-After the wizard, the page has three tabs: **Sync**, **Widget** and **Plan & account**.
+After the wizard, the page has four tabs: **Dashboard**, **Sync settings**, **Widget** and **Plan & account**. The status line above the tabs says in one sentence whether the AI search works, with one button to fix it when it does not.
 
-## Sync tab
+## Dashboard
 
-The **Sync** tab shows how many of your published products shoppers can find in the AI search.
+The **Dashboard** opens first. It shows how the AI search does for your store.
+
+**Search analytics** shows what visitors searched in the AI search window. Choose the last 7, 30 or 90 days (30 by default). The dates of the period and what counts are shown under the choice.
+
+- **Key figures** on top:
+  - **Searches** — how many searches visitors made, with the change against the period of the same length before, for example **▲ 27% more searches than in the previous 30 days**.
+  - **Click-through rate** — the share of searches that led to a click on a product. When the search finds nothing, it can suggest similar products: a click on one counts too. A click on **Show all results** does not. Under it: the count, for example **22 of 54 searches led to a product click**, and the rate of the period before.
+  - **Searches with results** — the share of searches that found at least one matching product, with the count under it.
+
+  A comparison with the period before is left out when that period had no searches. Search data is kept for 3 months, so the last 90 days have no comparison.
+- **Top searches** — the 20 most frequent queries, with their searches and the **Click-through rate**: the share of the searches of a query that led to a click on a product. Two columns then compare the two searches of your store:
+  - **Found by AI search** — the products your results page showed for the query (up to 100, so **100+** means there can be more). When nobody opened the results page for the query, the column shows the most products the AI search window showed. The window shows up to 6 products, so **6+** means there can be more.
+  - **Found by WooCommerce search** — the products the standard WooCommerce search of your store finds for the same words. The plugin runs this search in WordPress and keeps each count for an hour. When that search fails, the column shows a dash.
+
+  The AI count is bold when the WooCommerce search found nothing. A search with no products can still get clicks: the search window then suggests other products.
+- **Searches with no results** — the words shoppers used when the search found no matching products. The shopper may still have seen suggested products. It can be a product your store does not sell, or one it sells under another name.
+- **Searches without a click** — queries that showed products, but no shopper clicked one.
+
+Each of the last two reports shows up to 10 queries, and only when it has any.
+
+Under the analytics, two cards sit side by side:
+- **Product sync** shows how many products shoppers can find in the AI search, and how many published products your store has. Below them: when the last full sync ran, and whether automatic sync is on. **Sync all products** starts a full sync; **Sync settings** opens the sync settings.
+- **Usage this period** shows your plan and how many searches of your monthly allowance you used, with the date the counts start again. The AI tokens and the plan details are on the **Plan & account** tab.
+
+Only searches in the AI search window count. A line above the key figures gives the searches on your store's own results page apart, because clicks there are not tracked. Paging through the results, sorting or filtering them, or searching inside a category is not a new search. While a visitor types, the window starts a search for each pause. A search the visitor replaced while still typing does not count: the next search started while it loaded, or the visitor typed on or cleared the field within 2 seconds of its results and clicked nothing.
+
+## Sync settings
+
+The **Sync settings** tab controls how the plugin sends your published products to the AI search.
 
 - **Sync products automatically** (on by default). When you create, change, trash or restore a product, the plugin sends the change by itself.
 - **Sync all products** sends all published products again. Use it after a large import, or when products are missing in the search. At the end, the sync also removes products that are no longer published.
