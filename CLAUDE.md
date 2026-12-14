@@ -1,6 +1,6 @@
 # app-in-docs
 
-Public API documentation for App-in.io. VitePress + vitepress-openapi. Deployed to Cloudflare Pages.
+Public API documentation for App-in.io. VitePress + vitepress-openapi. Deployed as the Cloudflare Worker `docs` (static assets) by Workers Builds, account APP-IN.IO.
 
 > **Layout:** This site lives at `api/docs/` as a subdirectory of the main API project. It has its own `.git`, CI/CD, and GitHub repo (`app-in-io/docs`). The parent API repo's `knowledge/` directory is for internal developer docs — this site is for external API consumers.
 
@@ -38,7 +38,7 @@ superpowers/
 .vitepress/
   config.ts                     ← VitePress config + sidebar + openapi integration
   theme/index.ts                ← Custom theme with OAOperation component
-wrangler.toml                   ← Cloudflare Pages deploy config
+wrangler.toml                   ← Cloudflare Worker config (static assets)
 ```
 
 ## Commands
@@ -51,7 +51,7 @@ npm run preview   # preview production build
 
 ## Deploy
 
-Push to `main` → Cloudflare Pages auto-deploy (configured via `wrangler.toml`).
+Push to `main` → Cloudflare Workers Builds (account APP-IN.IO) runs `npm run build` and deploys the Worker `docs` with the assets from `.vitepress/dist` (`wrangler.toml`). Other branches get a preview build. The custom domain `docs.app-in.io` points to the Worker.
 
 ## Rules
 
