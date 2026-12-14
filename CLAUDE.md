@@ -51,7 +51,7 @@ npm run preview   # preview production build
 
 ## Deploy
 
-Push to `main` → Cloudflare Workers Builds (account APP-IN.IO) runs `npm run build` and deploys the Worker `docs` with the assets from `.vitepress/dist` (`wrangler.toml`). Other branches get a preview build. The custom domain `docs.app-in.io` points to the Worker.
+Push to `main` → Cloudflare Workers Builds (account APP-IN.IO) runs `npm run build` and deploys the Worker `docs` with the assets from `.vitepress/dist` (`wrangler.toml`). Other branches are not built: Previews are off for this Worker. The custom domain `docs.app-in.io` points to the Worker.
 
 ## Rules
 
