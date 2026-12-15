@@ -82,6 +82,7 @@ window.AppInSearch = {
 | `country` | `country` | — | Shopify only. The shopper country as a two-letter code (for example `CH`), sent as `country`. The results then show the prices of that country. See [Shopify market prices](#shopify-market-prices). |
 | `placeholder` | `placeholder` | localized | Search input placeholder; falls back to a `lang`-localized default |
 | `show-all-url` | `showAllUrl` | `/?s={query}` | "Show all results" link; `{query}` is replaced with the URL-encoded input |
+| `show-all-count` | `showAllCount` | off | Show the number of results on "Show all results", for example "Show all results (8)". The number comes from `total` in the search response and shows only when the search is certain of it. Turn it on only when `show-all-url` opens the AppIn results for the same search and language: another search page can find a different number. No number with `category-id` or `collection-id` |
 | `input-selector` | `inputSelector` | — | CSS selector of the search input(s) to attach to (added to the built-in defaults) |
 | `input-binding` | `inputBinding` | `on` | `off`: attach to no search input. Your own search keeps working, and the widget opens only from `<semantic-search-button>`, the `appin-search:open` event or `open()` |
 | `lang` | `lang` | auto-detected (UI only) | UI language (`en`, `de`, `fr`, `es`, `it`, `nl`, `pl`, `cs`, `uk`, `ru`, `et`, `pt`). When set, it is also sent as the search language. Set it to the language of the page and its products. See [Language](#language) |
