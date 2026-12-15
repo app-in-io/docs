@@ -1,6 +1,6 @@
 # WooCommerce Plugin
 
-The **Appinio Search** plugin adds AI search to your WooCommerce store. You do not write code. Shoppers describe what they need in their own words, and the search finds the right products.
+The **AppIn Search** plugin adds AI search to your WooCommerce store. You do not write code. Shoppers describe what they need in their own words, and the search finds the right products.
 
 The plugin sends your products to AppIn and keeps them up to date. AppIn does the search in the cloud.
 
@@ -19,14 +19,14 @@ You do not need an account first. The plugin creates one for you.
 ## Install
 
 1. In WordPress admin, go to **Plugins → Add New Plugin**.
-2. Search for **Appinio Search**, then click **Install Now** and **Activate**. WooCommerce must be active.
-3. Go to **WooCommerce → Appinio Search**.
+2. Search for **AppIn Search**, then click **Install Now** and **Activate**. WooCommerce must be active.
+3. Go to **WooCommerce → AppIn Search**.
 
 You can also download the zip: [**appinio-search.zip**](https://cdn.app-in.io/plugins/appinio-search.zip). Upload it under **Plugins → Add New Plugin → Upload Plugin**.
 
 ## Set up the plugin
 
-The first time you open **WooCommerce → Appinio Search**, a short wizard starts. It has three steps.
+The first time you open **WooCommerce → AppIn Search**, a short wizard starts. It has three steps.
 
 ### 1. Connect your store
 
@@ -155,7 +155,7 @@ See [Search Widget](/guide/search-widget) for all widget options.
 
 - **Your plan**: your plan and its status. **Upgrade to Pro** opens a secure payment page. **Manage payment and invoices** opens your card, invoices and cancellation. A cancelled plan stays active until the end of the paid month.
 - **Usage this period**: your **Searches** and **AI tokens** this period, and the date the counts start again. Each search counts as one. Syncing products does not count.
-- **AI provider**: by default the search uses **Appinio AI (included in the plan)**. You can use your own AI provider key instead. AppIn checks the key before it saves it, and stores it encrypted. With your own key there is no AI token limit.
+- **AI provider**: by default the search uses **AppIn AI (included in the plan)**. You can use your own AI provider key instead. AppIn checks the key before it saves it, and stores it encrypted. With your own key there is no AI token limit.
 - **Account & keys**: your public key, the start of your secret key, the store domain and the account email.
   - **Issue new keys** replaces both keys after a code to the account email. Use it when a key may have leaked.
   - **Disconnect store** stops sync and search on this store. Your index, plan and settings stay.
