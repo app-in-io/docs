@@ -70,6 +70,8 @@ Turn on **Own results page** to show all AppIn results on a page inside your sto
 
 The page is at `/apps/appin/search` (for example `/nl/apps/appin/search` in Dutch). It shows up to 20 products per page and at most 5 pages. Each product shows its image, title and price in the shopper's language, currency and country.
 
+With this page, **Show all results** can show the number of results, for example "Show all results (8)", when the search is certain of it. With Shopify's own search page it shows no number, because that search can find a different number.
+
 Only product searches go to this page. Searches for blog articles and pages stay on Shopify search. When AppIn cannot answer, the page sends the shopper to your store's own search, with the same words.
 
 Each results page with search words counts as one search toward your request allowance. **Next** runs a new search, so each page counts.

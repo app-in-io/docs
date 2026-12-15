@@ -116,7 +116,9 @@ Two choices, each with **AI results** or **Standard results**:
 - **After a search from the search field (Enter)**. This is the WordPress results page (`/?s=`).
 - **After "Show all results"** in the AI search window.
 
-With **AI results**, the results page shows the same products as the AI search window. Posts and pages still come from the standard WordPress search, on the same page. If AppIn does not answer, the page shows the standard results.
+With **AI results**, the results page shows the AI products. After a search from the search field, posts and pages still come from the standard WordPress search, on the same page. "Show all results" opens the WooCommerce product results page: products only, with the price, popularity and rating sorts and the filters. When the AI search finds one product, WooCommerce opens that product. If AppIn does not answer, the page shows the standard results.
+
+With **AI results** after "Show all results", the button shows the number of products when the search is certain of it, for example "Show all results (8)". It shows a number only on a store with WPML or Polylang, which tell the search the language. It shows no number when WooCommerce hides out-of-stock products (WooCommerce → Settings → Products → Inventory), on a category page, and with **Standard results**: those pages can list a different number.
 
 Choose **Standard results** when another plugin builds the results page, or when you keep your standard search.
 
