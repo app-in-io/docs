@@ -193,6 +193,16 @@ Dispatch `appin-search:open` on `window` to open the search modal. This works wi
 window.dispatchEvent(new CustomEvent('appin-search:open'));
 ```
 
+To open the modal with a search, put the words in `detail.query`. The modal shows them in its search field and searches them at once:
+
+```javascript
+window.dispatchEvent(new CustomEvent('appin-search:open', {
+  detail: { query: 'warm winter jacket' },
+}));
+```
+
+An empty or missing `query` opens the modal without a search.
+
 Dispatch it after `search.js` has loaded. An event sent earlier is lost, and nothing opens.
 
 ### `window.AppInSearch`
@@ -203,6 +213,8 @@ When using JS Config, methods are also exposed on `window.AppInSearch`:
 window.AppInSearch.open();   // open the search modal
 window.AppInSearch.close();  // close the search modal
 ```
+
+`open()` takes no query. To open the modal with a search, dispatch `appin-search:open` with `detail.query`.
 
 ## Language
 
