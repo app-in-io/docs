@@ -71,7 +71,14 @@
             "in": "header",
             "required": false,
             "schema": { "type": "string", "enum": ["results_page"] },
-            "description": "Optional. Where a store plugin made the search. `results_page`: the store's own search results page (the WooCommerce plugin sends it from the store's server for a new search only: the first page, without a sort, a filter or a category). Search analytics count these searches apart. Stored only with a secret key: with a public key, or with another value, the header is ignored."
+            "description": "Optional. Where a store plugin made the search. `results_page`: the store's own search results page (the WooCommerce plugin sends it from the store's server for a new search only: the first page, without a sort, a filter or a category, and not the page that the \"Show all results\" link of the search window opens). Search analytics count these searches together with the searches in the AI search window when the plugin asks for all sources. Stored only with a secret key: with a public key, or with another value, the header is ignored."
+          },
+          {
+            "name": "X-Visitor-User-Agent",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Optional. The user agent of the visitor, for a search that a store's server makes for that visitor (the WooCommerce plugin sends it with a results-page search). Search analytics leave a search out when its user agent names a crawler. Used only with a secret key: with a public key the API takes the request's own `User-Agent` and ignores this header. A longer value is cut to 512 characters."
           }
         ],
         "requestBody": {
